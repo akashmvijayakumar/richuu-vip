@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RICHU VIP</title>
+
+<style>
+
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',sans-serif;}
+body{background:#0b0f18;color:white;overflow-x:hidden;}
+canvas{position:fixed;top:0;left:0;z-index:-2}
+
+/* particles */
+
+.particle{
+position:fixed;
+width:3px;height:3px;
+background:gold;
+border-radius:50%;
+opacity:0.6;
+animation:float 10s linear infinite;
+z-index:-1;
+}
+
+@keyframes float{
+from{transform:translateY(100vh);}
+to{transform:translateY(-10vh);}
+}
+
+/* container */
+
+.container{
+max-width:420px;
+margin:60px auto;
+padding:30px;
+border-radius:25px;
+background:rgba(20,20,25,0.85);
+backdrop-filter:blur(20px);
+box-shadow:0 0 60px rgba(255,215,0,0.25);
+text-align:center;
+}
+
+/* title */
+
+h1{
+font-size:28px;
+margin-bottom:10px;
+background:linear-gradient(90deg,gold,#fff,gold);
+background-size:200% auto;
+-webkit-background-clip:text;
+-webkit-text-fill-color:transparent;
+animation:shineText 3s linear infinite;
+}
+
+@keyframes shineText{
+to{background-position:200% center;}
+}
+
+/* logo */
+
+.logo-wrapper{
+position:relative;
+width:120px;
+height:120px;
+margin:20px auto;
+}
+
+.logo-wrapper::before{
+content:'';
+position:absolute;
+inset:-8px;
+border-radius:50%;
+border:3px solid transparent;
+border-top:3px solid gold;
+border-bottom:3px solid gold;
+animation:rotateRing 4s linear infinite;
+}
+
+@keyframes rotateRing{
+to{transform:rotate(360deg);}
+}
+
+.vip-logo{
+width:100%;
+height:100%;
+border-radius:50%;
+object-fit:cover;
+border:3px solid gold;
+box-shadow:0 0 25px rgba(255,215,0,0.7);
+animation:floatLogo 3s ease-in-out infinite;
+}
+
+@keyframes floatLogo{
+0%,100%{transform:translateY(0);}
+50%{transform:translateY(-8px);}
+}
+
+.subtitle{color:#ccc;font-size:14px;margin-bottom:15px;}
+.profit{color:#00ff99;font-weight:bold;margin:10px 0;}
+.timer{color:#ff4d4d;font-weight:bold;margin:10px 0;}
+
+/* buttons */
+
+.btn{
+width:100%;
+padding:14px;
+border:none;
+border-radius:12px;
+font-size:16px;
+font-weight:bold;
+cursor:pointer;
+margin-top:15px;
+transition:0.3s;
+}
+
+/* TELEGRAM BUTTON */
+
+.telegram-btn{
+background:#0088cc;
+color:white;
+}
+
+.telegram-btn:hover{
+transform:scale(1.05);
+}
+
+/* register button */
+
+.register-btn{
+background:transparent;
+border:2px solid gold;
+color:gold;
+}
+
+.register-btn:hover{
+background:gold;
+color:black;
+transform:scale(1.05);
+}
+
+.badges{
+margin-top:20px;
+display:flex;
+justify-content:space-around;
+font-size:12px;
+color:#ddd;
+}
+
+.testimonials{
+margin-top:20px;
+font-size:13px;
+color:#ccc;
+}
+
+.disclaimer{
+font-size:11px;
+color:#777;
+margin-top:15px;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>🔥 RICHU VIP</h1>
+
+<div class="logo-wrapper">
+<img src="photo_2026-03-13_14-13-25.jpg" class="vip-logo">
+</div>
+
+<div class="subtitle">
+Premium Trading Community
+</div>
+
+<div class="profit">
+Today's Profit Generated: ₹<span id="profitCount">12500</span>
+</div>
+
+<div class="timer">
+Offer Ends In: <span id="countdown"></span>
+</div>
+
+<button class="btn telegram-btn" onclick="joinTelegram()">
+JOIN VIP TELEGRAM
+</button>
+
+<div class="badges">
+<div>🏆 450+ Members</div>
+<div>📈 High Accuracy</div>
+<div>💎 VIP Strategy</div>
+</div>
+
+<div class="testimonials">
+“Joined 2 weeks ago. Amazing signals!” – Rahul
+</div>
+
+<div class="disclaimer">
+Trading involves financial risk. Please trade responsibly.
+</div>
+
+</div>
+
+<script>
+
+/* countdown */
+
+var timeLeft=600;
+
+setInterval(function(){
+
+var m=Math.floor(timeLeft/60);
+var s=timeLeft%60;
+
+if(s<10)s="0"+s;
+
+document.getElementById("countdown").innerHTML=m+":"+s;
+
+timeLeft--;
+
+},1000);
+
+/* profit counter */
+
+let profit=12500;
+
+setInterval(()=>{
+profit+=Math.floor(Math.random()*80);
+document.getElementById("profitCount").innerText=profit;
+},3000);
+
+/* TELEGRAM LINK */
+
+function joinTelegram(){
+
+window.location.href="https://t.me/+XfyuII9Vetc0MGZl";
+
+}
+
+</script>
+
+</body>
+</html>
